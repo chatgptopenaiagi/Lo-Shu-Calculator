@@ -8,6 +8,8 @@
 2. Rulează [compilarea](BUILDING.md) și [verificarea](VERIFICATION.md) pe fișierele semnate finale. Folosește dispozitive dedicate sau emulatoare temporare. Instalează pachetul wheel într-un mediu curat și testează separat programul de instalare și arhiva portabilă. Exclude fișierele edițiilor anterioare din `dist/`. Documentează mediile și limitele. Dacă lipsește o verificare critică, marchează ediția drept preliminară și explică limita.
 3. Examinează cele 13 fișiere pentru platforme. Înregistrează dimensiunile măsurate, sumele SHA-256 și rezultatele delimitate în `reports/verification/platforms.json`. Împachetarea refuză fișierele schimbate. Recompilarea poate modifica octeții, în special semnăturile. Repetă testele afectate înainte de schimbarea dovezilor. Verifică imaginile, licențele, toate căile și modificările pregătite și istoricul pentru a exclude secrete și date personale. Include în Git doar sursele și dovezile publice. Păstrează directorul de lucru curat.
 
+Pentru edițiile Windows și Android, folosește un dosar de lucru curat, cu o cale scurtă și fără nume personale. Flutter poate include în aplicația compilată adresa registrului generat de module. Păstrează memoria cache Pub pe același volum cu proiectul Android. Scriptul de împachetare caută în bibliotecile Flutter căi sensibile și tipare de credențiale.
+
 ```powershell
 python scripts/audit.py
 python scripts/audit.py --commit HEAD

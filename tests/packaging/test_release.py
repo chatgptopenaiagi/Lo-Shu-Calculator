@@ -125,3 +125,17 @@ def test_offline_links_after_relocation():
 def test_offline_links_require_case_sensitive_relative_targets(target):
     with pytest.raises(ValueError, match="Broken local link"):
         release.check_links({"index.md": f"[file]({target})".encode(), "missing.md": b""})
+
+
+def test_native_packages_exclude_private_inputs():
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as archive:
+        archive.writestr("data/app.so", b"file:///V:/app/.dart_tool/registry.dart")
+        r.check_private_inputs(archive)
+        archive.writestr("lib/x86_64/libapp.so", b"file:///" + b"X:" + b"/Use" + b"rs/example/app")
+        with pytest.raises(ValueError, match="local path"):
+            r.check_private_inputs(archive)
+    with zipfile.ZipFile(io.BytesIO(), "w") as archive:
+        archive.writestr("folder/hidden.KeyStore", b"example")
+        with pytest.raises(ValueError, match="Private input"):
+            r.check_private_inputs(archive)

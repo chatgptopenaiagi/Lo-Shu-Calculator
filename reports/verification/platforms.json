@@ -10,7 +10,7 @@
   },
   "tests": {
     "status": "PASS",
-    "pytest": 142,
+    "pytest": 143,
     "flutter": 19,
     "flutter_analyze": "PASS",
     "formatting_and_ruff": "PASS",
@@ -22,7 +22,10 @@
     ],
     "localized_profiles": 27,
     "decimal_digits_benchmark": 1000000,
-    "desktop_self_test": "First frame, local logo and nine illustrations, profile data in all languages, sample mathematics, six exports and PDF rasterization."
+    "desktop_self_test": "First frame, local logo and nine illustrations, profile data in all languages, sample mathematics, six exports and PDF rasterization.",
+    "rebuilt_sdist_pytest": 106,
+    "rebuilt_sdist_matching_wheel_members": 21,
+    "package_audit": "Reviewed tracked files, scanned binaries for credentials and private paths, and rebuilt Windows and Android packages from a neutral staging root."
   },
   "windows": {
     "status": "PASS",
@@ -50,7 +53,8 @@
       "No INTERNET or general storage permission",
       "jarsigner and bundletool 1.18.3 validation on AAB",
       "Local file creation and independent DOCX inspection",
-      "Android print preview for three A4 pages and Android share chooser"
+      "Android print preview for three A4 pages and Android share chooser",
+      "Installed APK SHA-256 matched local input for each variant and bundle-derived APK"
     ],
     "runtime": [
       {
@@ -76,14 +80,16 @@
         "variant": "armeabi-v7a",
         "host": "Android 11 API 30 x86_64 emulator with ARM translation",
         "date": "1600-02-29",
-        "number": 4
+        "number": 4,
+        "note": "On first translated launch the activity manager wait timed out under concurrent compilation. The app opened and calculated the expected profile. A repeat process launch reported status OK in 6338 ms."
       },
       {
         "variant": "bundletool universal APK generated from the signed AAB",
         "host": "Android 17 API 37 x86_64 emulator",
         "date": "9999-12-31",
         "number": 2,
-        "hypothetical": true
+        "hypothetical": true,
+        "derived_apk_sha256": "efe5f35655389ad938212e52e81d4c2753474b448b5a726ad022c2c814395c91"
       }
     ]
   },
@@ -133,32 +139,32 @@
   ],
   "files": {
     "Lo-Shu-Calculator-1.0.0-Windows-x64.exe": {
-      "bytes": 20047712,
-      "sha256": "b09af394bccdaba42f626496dd61590949bdca8216bbb27eef730c6ef83f8943"
+      "bytes": 20051574,
+      "sha256": "a692befe44571c8f5c170ebb8720dc51ec3e4dadca487b6e580afb9d88606e75"
     },
     "Lo-Shu-Calculator-1.0.0-Windows-Portable.zip": {
-      "bytes": 24661078,
-      "sha256": "459b7adf144db4ad0bba84098201db9f0393376d8cd0386ca0b6bfd6dc8e11e8"
+      "bytes": 24660891,
+      "sha256": "1033eb5a171f323015a8ec1e029dd3a9694ed7b54c79174c0944ad5dc12225e2"
     },
     "Lo-Shu-Calculator-1.0.0-Android.apk": {
       "bytes": 66299941,
-      "sha256": "634a5bfd70cb1c0efb22e8c2ae6d19977b1ffa639b30792d2bf364615d3c305b"
+      "sha256": "b3afcffd3625dbf65da6551043c213894bcfa0470258b1839f60c623fae368e3"
     },
     "Lo-Shu-Calculator-1.0.0-Android-arm64-v8a.apk": {
       "bytes": 26938667,
-      "sha256": "0d1bdc2fe1be833bbfc33b61f66e5b02307db6611c3ec797be3ddcccb9cec871"
+      "sha256": "01cf2a5b100e9743d81544a75e91d61c6153e91f0a30746fd93e63d7a46670e9"
     },
     "Lo-Shu-Calculator-1.0.0-Android-armeabi-v7a.apk": {
       "bytes": 25394211,
-      "sha256": "1890a8b440481823850cad596f15f654801c5a3bfc2a5cd2b7dbe34dd530e6aa"
+      "sha256": "04c9bbc102b2ec929d9366b9ccbdcfacdcb6a58984784201b2b534b573ec7b43"
     },
     "Lo-Shu-Calculator-1.0.0-Android-x86_64.apk": {
       "bytes": 28321541,
-      "sha256": "1d360fcd2aa506ecaac877ead7554f7c28cfa2b064a6aa53ba0c35a3717b5ba2"
+      "sha256": "d2411e45b8e1c58f509deb94d404e700a6a79140c0a3c4a0cc9d32e1abc61a18"
     },
     "Lo-Shu-Calculator-1.0.0-Android.aab": {
-      "bytes": 64778950,
-      "sha256": "3404eb7286affff2ce3c4ad980b1cb1e7886623dcee617ba8581166e53328776"
+      "bytes": 64778731,
+      "sha256": "170714a7860b7ff95ac42982be8595ea94e1eb227a449b32ed3db7b5e81402b3"
     },
     "Lo-Shu-Calculator-1.0.0-Linux-x86_64.AppImage": {
       "bytes": 27417080,

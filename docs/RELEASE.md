@@ -8,6 +8,8 @@
 2. Run [the build](BUILDING.md) and [verification](VERIFICATION.md) including the actual signed files. Use only dedicated devices or disposable emulators. Include a clean wheel installation and test the installer and portable ZIP separately. Do not mix previous artifacts into `dist/`. Document environments and gaps. If a critical check is missing, label the release as a prerelease and describe the limitation.
 3. Review the 13 platform files. Record measured sizes, SHA-256 digests and scoped results in `reports/verification/platforms.json`. The packer refuses changed files. Rebuilding can change bytes, particularly signatures. Repeat the affected tests before changing the evidence. Review the public screenshots, third-party notices, all staged paths, diffs and history for secrets or personal data. Commit only source and public evidence. Keep the tree clean.
 
+For the Windows and Android release, build from a clean, short staging root without personal directory names. Flutter can embed the generated plugin registry URI in the compiled application. Keep the Pub cache on the same volume as the Android build. The packer checks native Flutter libraries for sensitive path and credential patterns.
+
 ```powershell
 python scripts/audit.py
 python scripts/audit.py --commit HEAD

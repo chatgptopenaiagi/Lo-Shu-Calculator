@@ -10,6 +10,8 @@ import tarfile
 import zipfile
 from pathlib import Path
 
+from audit import CHECKS
+
 VERSION = "1.0.0"
 REPO = "chatgptopenaiagi/Lo-Shu-Calculator"
 URL = f"https://github.com/{REPO}"
@@ -178,12 +180,28 @@ def check_tar(path: Path):
         require(f"{root}/{n}" in names, f"Missing {root}/{n}")
 
 
+def check_private_inputs(z: zipfile.ZipFile):
+    """Keep signing materials and local Flutter source paths out of public packages."""
+    for member in z.namelist():
+        require(
+            not member.lower().endswith(
+                (".p12", ".pfx", ".jks", ".keystore", ".dpapi", ".key", ".sqlite", ".sqlite3")
+            ),
+            f"Private input in package: {member}",
+        )
+        if member.endswith(("/app.so", "/libapp.so", "/libapp.so.sym")):
+            data = z.read(member)
+            for rule in ("local path", "token", "private key", "password assignment"):
+                require(not re.search(CHECKS[rule], data), f"Review {member} for {rule}")
+
+
 def check_binary(path: Path):
     name = path.name
     require(name in BINARIES and path.stat().st_size > 10000, f"Unknown or empty artifact {name}")
     if name.endswith((".apk", ".aab", ".zip", ".whl")):
         with zipfile.ZipFile(path) as z:
             names = check_zip(z)
+            check_private_inputs(z)
         if name.endswith(".apk"):
             required = [
                 "AndroidManifest.xml",

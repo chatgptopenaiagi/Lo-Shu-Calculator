@@ -8,6 +8,8 @@
 2. Führe [Bau](BUILDING.md) und [Prüfung](VERIFICATION.md) einschließlich der endgültigen signierten Dateien durch. Nutze eigene Testgeräte oder temporäre Emulatoren. Installiere das Wheel in einer leeren Umgebung und prüfe Installation und portables ZIP getrennt. Halte ältere Pakete aus `dist/` fern. Dokumentiere Umgebungen und Lücken. Fehlt eine kritische Prüfung, kennzeichne die Ausgabe als Vorabversion und nenne die Einschränkung.
 3. Prüfe die 13 Plattformdateien. Trage gemessene Größen, SHA-256-Prüfsummen und den Umfang der Ergebnisse in `reports/verification/platforms.json` ein. Die Paketierung lehnt geänderte Dateien ab. Ein neuer Build kann den Dateiinhalt ändern, insbesondere Signaturen. Wiederhole die betroffenen Tests vor der Aktualisierung der Nachweise. Prüfe Bilder, Lizenzhinweise, alle vorgemerkten Pfade, Änderungen und die Historie auf Geheimnisse und persönliche Daten. Übernimm nur Quellcode und öffentliche Nachweise in Git. Halte den Arbeitsbaum sauber.
 
+Verwende für Windows und Android ein leeres Arbeitsverzeichnis mit kurzem Pfad ohne persönliche Namen. Flutter kann die URI der erzeugten Plugin-Registrierung in den Programmcode einbetten. Halte den Pub-Cache auf demselben Laufwerk wie das Android-Projekt. Die Paketprüfung sucht in den nativen Flutter-Bibliotheken nach sensiblen Pfaden und Mustern von Zugangsdaten.
+
 ```powershell
 python scripts/audit.py
 python scripts/audit.py --commit HEAD
