@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "scope": "One signed number of 1,000,000 decimal digits, in memory. Median of seven after two warm-ups. No parsing of dates, rendering, I/O or startup time.",
+  "host": "Windows AMD64",
+  "fixture": "minus sign followed by 1234567890 repeated 100000 times",
+  "number": 2,
+  "methods_agree": true,
+  "measurements": [
+    {
+      "runtime": "CPython 3.13.18",
+      "median_microseconds": 95188,
+      "samples_microseconds": [
+        65403,
+        71579,
+        84517,
+        95188,
+        95353,
+        99379,
+        102711
+      ]
+    },
+    {
+      "runtime": "Dart VM 3.14.2 JIT",
+      "median_microseconds": 4371,
+      "samples_microseconds": [
+        4285,
+        4353,
+        4364,
+        4371,
+        4488,
+        4578,
+        5093
+      ]
+    }
+  ]
+}

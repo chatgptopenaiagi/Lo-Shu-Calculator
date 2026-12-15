@@ -1,0 +1,124 @@
+{
+  "schema": "lo-shu-environment/1",
+  "date_utc": "2026-12-15",
+  "scope": "Initial read-only inventory and subsequent functional probes. Version probes do not imply product support.",
+  "host": {
+    "system": "Windows 11 Pro Insider Preview",
+    "build": "10.0.29716.1013",
+    "architecture": "x86_64",
+    "cpu_physical_cores": 6,
+    "logical_cpus": 12,
+    "memory_kib": 66452800,
+    "initial_available_kib": 36896396,
+    "initial_free_bytes_on_work_volume": 228098211840,
+    "shell": "PowerShell 7.7.1"
+  },
+  "preservation": {
+    "workspace": "Empty at inspection, no pre-existing local Git history",
+    "concurrent": "Existing Docker, ADB, Python and Node workloads left in place",
+    "physical_devices": "None used",
+    "anaconda_base_writes": false,
+    "system_sdk_installs": false,
+    "original_avds_modified": false
+  },
+  "vcs": {
+    "git": "2.56.1.windows.1",
+    "github_cli": "2.106.1",
+    "authenticated_owner": "chatgptopenaiagi",
+    "repository": "chatgptopenaiagi/Lo-Shu-Calculator",
+    "initial_remote": "Absent, authenticated repository lookup returned HTTP 404",
+    "actions": "See docs/VERIFICATION.md and public workflow runs"
+  },
+  "python": {
+    "detected": [
+      "3.15.2 (default)",
+      "3.14 (x86)",
+      "3.10"
+    ],
+    "default_pip": "26.3.1",
+    "conda": "26.10.0 (inventory only)",
+    "uv": "0.13.13",
+    "project": "CPython 3.13.18 in project virtual environment",
+    "pip": "26.3.1",
+    "setuptools": "84.2.1",
+    "build": "1.6.1",
+    "wheel": "0.48.0",
+    "pytest": "9.2.0",
+    "hypothesis": "6.175.0",
+    "ruff": "0.17.7",
+    "runtime_dependencies": [],
+    "probe": "Build wheel via sdist, clean offline installation and CLI exercises"
+  },
+  "android": {
+    "jdk": {
+      "default": "Temurin 17.0.20.1",
+      "build": "Temurin 21.0.13.1"
+    },
+    "inventory_checked": true,
+    "command_line_tools": "24.0",
+    "android_cli": "1.1.17123800",
+    "platform_tools": "37.0.3",
+    "adb": "1.0.41",
+    "build_tools": "36.0.0",
+    "d8": "8.10.9-dev",
+    "apksigner": "0.9",
+    "bundletool": "1.18.3",
+    "emulator": "37.3.10",
+    "acceleration": "WHPX",
+    "ndk": "30.0.16248370",
+    "ndk_clang": "21",
+    "cmake": "4.1.2",
+    "installed_platforms": [
+      "36 r2",
+      "37.0 r2"
+    ],
+    "additional_project_platforms": [
+      "34"
+    ],
+    "installed_system_images": [
+      "36 x86_64 tablet r2",
+      "37.0 x86_64 r7"
+    ],
+    "additional_project_image": "30 Google APIs x86_64 r16",
+    "gradle_standalone": "9.9.3 outside PATH (version only)",
+    "gradle_wrapper": "9.5.0",
+    "android_gradle_plugin": "9.3.1",
+    "kotlin": "2.4.20",
+    "build": "Signed release APKs, signed and validated AAB, Android-specific test AVDs"
+  },
+  "flutter": {
+    "channel": "stable",
+    "version": "3.50.2",
+    "revision": "7ba05ddf9b7af365a5d690bd7c42718d74a17a75",
+    "dart": "3.14.2",
+    "gui": "material_ui 1.14.0, Flutter Windows, Android, Linux GTK 3",
+    "probe": "Doctor, format, analyze, tests and native release builds",
+    "web": "SKIPPED, outside targets"
+  },
+  "windows": {
+    "visual_studio": "Community 2026 18.13.1",
+    "msvc": "14.52.37025",
+    "cmake": "4.3.1-msvc1",
+    "ninja": "1.13.2",
+    "sdk": "10.0.26100.0",
+    "nsis": "3.09 in Ubuntu container",
+    "dotnet_sdks": [
+      "8.0.428",
+      "10.0.401",
+      "11.0.101"
+    ],
+    "rustc": "1.100.1",
+    "cargo": "1.100.1",
+    "probe": "MSVC and CMake compiled the runner. .NET, Ninja and Rust were inventory tools only."
+  },
+  "linux": {
+    "docker": "29.10.2 client and server",
+    "wsl": "WSL2, docker-desktop only",
+    "base": "Ubuntu 24.04",
+    "architectures": [
+      "x86_64",
+      "arm64 under emulation"
+    ],
+    "probe": "Target-specific SDK builds, offline Xvfb launches, AppImage extraction, tar and dpkg. No host Linux installation."
+  }
+}

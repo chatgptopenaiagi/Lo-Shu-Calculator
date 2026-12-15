@@ -1,0 +1,26 @@
+name: Install the pinned Flutter SDK
+description: Check the release commit before running Flutter in a disposable runner
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      if: runner.os == 'Linux'
+      run: |
+        set -euo pipefail
+        dir="$RUNNER_TEMP/lo-shu-flutter"
+        git clone --quiet --depth=1 --branch 3.50.2 https://github.com/flutter/flutter.git "$dir"
+        test "$(git -C "$dir" rev-parse HEAD)" = 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
+        echo "$dir/bin" >> "$GITHUB_PATH"
+    - shell: pwsh
+      if: runner.os == 'Windows'
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $PSNativeCommandUseErrorActionPreference = $true
+        $dir = Join-Path $env:RUNNER_TEMP 'lo-shu-flutter'
+        git clone --quiet --depth=1 --branch 3.50.2 https://github.com/flutter/flutter.git $dir
+        if ((git -C $dir rev-parse HEAD) -ne '7ba05ddf9b7af365a5d690bd7c42718d74a17a75') {
+          throw 'Unexpected Flutter checkout'
+        }
+        "$dir/bin" >> $env:GITHUB_PATH
+    - shell: bash
+      run: flutter --version

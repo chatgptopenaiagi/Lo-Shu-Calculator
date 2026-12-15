@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Lo Shu Calculator
+Comment=Explore annual Nine Star Ki and the Lo Shu magic square
+Comment[ro]=Explorează numărul anual Nine Star Ki și pătratul magic Lo Shu
+Comment[de]=Erkunde die Nine-Star-Ki-Jahreszahl und das magische Lo-Shu-Quadrat
+Icon=io.github.chatgptopenaiagi.lo_shu_calculator
+Exec=lo-shu-calculator
+Terminal=false
+StartupWMClass=io.github.chatgptopenaiagi.lo_shu_calculator
+Categories=Education;Math;

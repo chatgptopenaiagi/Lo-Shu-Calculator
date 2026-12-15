@@ -1,0 +1,132 @@
+name: Verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: 'true'
+  FLUTTER_SUPPRESS_ANALYTICS: 'true'
+  PYTHONUTF8: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+
+jobs:
+  mathematics:
+    name: Calendar, extended years, interface and reports
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - uses: ./.github/actions/flutter
+      - name: Review the source and install test dependencies
+        run: |
+          python scripts/audit.py --commit HEAD
+          python -m pip install -r requirements-dev.txt
+      - name: Run both engines, all civil dates and report checks
+        shell: pwsh
+        run: ./scripts/Test-All.ps1
+      - name: Compare reproducible evidence
+        run: git diff --exit-code -- reports/verification/cross-check.json reports/verification/exports.json
+
+  wheel:
+    name: Python wheel and sdist on ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.13', '3.15']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install build 'setuptools>=77' wheel pytest hypothesis jsonschema
+      - run: python -m pytest -q
+      - run: python -m build --no-isolation
+      - run: python scripts/test_wheel.py dist
+
+  windows:
+    name: Windows x64
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/flutter
+      - name: Build and verify Windows ZIP and installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $nsis = Join-Path ${env:ProgramFiles(x86)} 'NSIS/makensis.exe'
+          if (!(Test-Path $nsis)) { choco install nsis --yes --no-progress }
+          ./scripts/Build-Windows.ps1 -Makensis $nsis
+          ./scripts/Test-Windows.ps1
+
+  linux:
+    name: Linux on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install build and virtual display dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang cmake ninja-build pkg-config \
+            libgtk-3-dev libstdc++-12-dev libglu1-mesa libgl1-mesa-dri xvfb xauth xdotool \
+            imagemagick libcanberra-gtk3-module squashfs-tools desktop-file-utils \
+            fonts-dejavu-core dbus-x11 at-spi2-core
+      - uses: ./.github/actions/flutter
+      - run: bash scripts/Build-Linux.sh dist
+      - run: bash scripts/Test-Linux.sh dist .work/screen
+
+  android:
+    name: Android release build without publishing keys
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: ./.github/actions/flutter
+      - name: Build an unsigned APK in the runner
+        working-directory: app
+        run: |
+          flutter config --jdk-dir "$JAVA_HOME"
+          flutter pub get --enforce-lockfile
+          flutter build apk --release --no-pub
+          apk=$(find build/app/outputs -name '*release*.apk' -print -quit)
+          test -s "$apk"
+          unzip -tq "$apk"
+          if "$ANDROID_HOME/build-tools/36.0.0/aapt" dump permissions "$apk" > permissions; then
+            ! grep -F 'android.permission.INTERNET' permissions
+          else
+            exit 1
+          fi
