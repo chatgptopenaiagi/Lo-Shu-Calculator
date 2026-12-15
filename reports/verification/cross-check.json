@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "minimum": "0001-01-01",
+  "maximum": "9999-12-31",
+  "calendar_dates": 3652059,
+  "years": 9999,
+  "annual_counts": [
+    405783,
+    405783,
+    405785,
+    405785,
+    405785,
+    405783,
+    405785,
+    405785,
+    405785
+  ],
+  "date_record": "adjusted year (uint16 big endian), number, zero-based Monday weekday",
+  "sha256": "dc2539525b4c904c044600077c2b922afdcc9eed6761fc63f5da32f571552320",
+  "sampled_signed_offset_pairs": 838,
+  "seed": 1271,
+  "longest_sample_decimal_digits": 10000,
+  "integer_domain_exhaustive": false
+}

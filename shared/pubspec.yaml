@@ -1,0 +1,14 @@
+name: lo_shu_data
+description: Shared offline Lo Shu content for Dart and Python
+publish_to: none
+version: 1.0.0
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  assets:
+    - lo_shu_data/mathematics.json
+    - lo_shu_data/profiles/
+    - lo_shu_data/translations/

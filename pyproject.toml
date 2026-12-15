@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lo-shu-calculator"
+version = "1.0.0"
+description = "Offline annual Nine Star Ki arithmetic and interactive Lo Shu resources"
+readme = "python/README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{name = "Lo Shu Calculator contributors"}]
+keywords = ["magic-square", "lo-shu", "nine-star-ki", "modular-arithmetic"]
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: OS Independent",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Source = "https://github.com/chatgptopenaiagi/Lo-Shu-Calculator"
+Documentation = "https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/blob/main/docs/PYTHON.md"
+
+[project.scripts]
+lo-shu = "lo_shu_calculator.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "hypothesis>=6.100", "jsonschema>=4.21"]
+
+[tool.setuptools]
+packages = ["lo_shu_calculator", "lo_shu_data"]
+package-dir = {"" = "python/src", lo_shu_data = "shared/lo_shu_data"}
+
+[tool.setuptools.package-data]
+lo_shu_data = ["*.json", "profiles/*.json", "translations/*.json"]
+lo_shu_calculator = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["python/src","shared"]
+testpaths = ["python/tests", "tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100

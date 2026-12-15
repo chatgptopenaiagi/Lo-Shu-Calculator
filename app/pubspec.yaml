@@ -1,0 +1,47 @@
+name: lo_shu_calculator
+description: Annual Nine Star Ki and an interactive Lo Shu square
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+  flutter: ">=3.41.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  lo_shu_data:
+    path: ../shared
+  material_ui: ^1.1.0
+  archive: ^4.0.7
+  file_selector: ^1.1.0
+  intl: ^0.20.2
+  pdf: ^3.13.1
+  printing: 5.15.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  crypto: ^3.0.6
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/art/
+    - assets/icons/
+    - assets/fonts/
+  fonts:
+    - family: Lora
+      fonts:
+        - asset: assets/fonts/Lora.ttf
+    - family: Source Sans
+      fonts:
+        - asset: assets/fonts/SourceSans.ttf
+        - asset: assets/fonts/SourceSansBold.ttf
+          weight: 700
+    - family: Trigrams
+      fonts:
+        - asset: assets/fonts/Trigrams.ttf

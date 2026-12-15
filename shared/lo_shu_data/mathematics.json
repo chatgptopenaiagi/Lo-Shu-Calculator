@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "square": [
+    [
+      4,
+      9,
+      2
+    ],
+    [
+      3,
+      5,
+      7
+    ],
+    [
+      8,
+      1,
+      6
+    ]
+  ],
+  "elements": {
+    "water": [
+      1
+    ],
+    "earth": [
+      2,
+      5,
+      8
+    ],
+    "wood": [
+      3,
+      4
+    ],
+    "metal": [
+      6,
+      7
+    ],
+    "fire": [
+      9
+    ]
+  },
+  "trigrams": [
+    "☵",
+    "☷",
+    "☳",
+    "☴",
+    null,
+    "☰",
+    "☱",
+    "☶",
+    "☲"
+  ],
+  "symbols": [
+    "water",
+    "earth",
+    "thunder",
+    "wind",
+    "center",
+    "heaven",
+    "lake",
+    "mountain",
+    "fire"
+  ]
+}
