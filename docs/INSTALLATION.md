@@ -24,6 +24,12 @@ Certificate SHA-256 · `cafa263bba934d58a01b29e1a559bac42c9b60870e43185432137249
 
 ## Linux
 
+Flutter loads `libGLESv2.so.2` at runtime. A system with desktop OpenGL can still lack this library. If it is missing, install `libgles2` before launching any Linux package. The v1.0.0 DEB does not list it in its dependency metadata. On Ubuntu 24.04 with a working graphical session, the following command supplies the runtime libraries used for testing.
+
+```sh
+sudo apt install libgtk-3-0t64 libegl1 libgl1 libgles2 libgl1-mesa-dri
+```
+
 The packages target Ubuntu 24.04 with GTK 3, glibc 2.39 or compatible, a graphical session and working OpenGL. The x86_64 AppImage can use the host FUSE support. In a session without that facility, use `APPIMAGE_EXTRACT_AND_RUN=1 ./Lo-Shu-Calculator-1.0.0-Linux-x86_64.AppImage`. This second path was tested.
 
 ```sh
@@ -39,7 +45,7 @@ tar -xzf Lo-Shu-Calculator-1.0.0-Linux-x86_64.tar.gz
 ./Lo-Shu-Calculator-1.0.0-Linux-x86_64/AppRun
 ```
 
-On a compatible Debian-family x64 system you can instead install the local package with `sudo apt install ./lo-shu-calculator_1.0.0_amd64.deb`. System installation requires administrator authorization. Make dependencies available before going offline. Start `lo-shu-calculator` from the menu or terminal. Remove the package with `sudo apt remove lo-shu-calculator`.
+On a compatible Debian-family x64 system you can instead install the local package with `sudo apt install libgles2 ./lo-shu-calculator_1.0.0_amd64.deb`. System installation requires administrator authorization. Make dependencies available before going offline. Start `lo-shu-calculator` from the menu or terminal. Remove the package with `sudo apt remove lo-shu-calculator`.
 
 ## Python
 

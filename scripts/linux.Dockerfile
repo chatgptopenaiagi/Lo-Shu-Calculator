@@ -2,7 +2,7 @@ FROM ubuntu:24.04
 ENV DEBIAN_FRONTEND=noninteractive FLUTTER_SUPPRESS_ANALYTICS=true CI=true
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git ca-certificates curl xz-utils unzip zip clang cmake ninja-build pkg-config \
-    libgtk-3-dev libstdc++-12-dev libglu1-mesa libgl1-mesa-dri xvfb xauth xdotool \
+    libgtk-3-dev libstdc++-12-dev libglu1-mesa libgl1-mesa-dri libgles2 xvfb xauth xdotool \
     imagemagick libcanberra-gtk3-module squashfs-tools desktop-file-utils \
     python3 python3-pip python3-venv python3-setuptools file binutils zstd \
     fonts-dejavu-core dbus-x11 && rm -rf /var/lib/apt/lists/*

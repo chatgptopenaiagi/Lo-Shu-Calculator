@@ -24,6 +24,12 @@ Amprenta SHA-256 a certificatului · `cafa263bba934d58a01b29e1a559bac42c9b60870e
 
 ## Linux
 
+Flutter încarcă `libGLESv2.so.2` în timpul execuției. Biblioteca poate lipsi chiar dacă sistemul are OpenGL pentru desktop. Instalează `libgles2` înainte de a porni aplicația dacă biblioteca lipsește. Pachetul DEB din v1.0.0 nu o declară printre dependențe. Pe Ubuntu 24.04 cu o sesiune grafică funcțională, comanda următoare instalează bibliotecile folosite la testare.
+
+```sh
+sudo apt install libgtk-3-0t64 libegl1 libgl1 libgles2 libgl1-mesa-dri
+```
+
 Pachetele vizează Ubuntu 24.04 cu GTK 3, glibc 2.39 sau o versiune compatibilă, o sesiune grafică și OpenGL funcțional. AppImage x86_64 poate folosi FUSE. Dacă nu este disponibil, rulează `APPIMAGE_EXTRACT_AND_RUN=1 ./Lo-Shu-Calculator-1.0.0-Linux-x86_64.AppImage`. Această a doua metodă a fost testată.
 
 ```sh
@@ -39,7 +45,7 @@ tar -xzf Lo-Shu-Calculator-1.0.0-Linux-x86_64.tar.gz
 ./Lo-Shu-Calculator-1.0.0-Linux-x86_64/AppRun
 ```
 
-Pe un sistem x64 compatibil din familia Debian poți instala pachetul cu `sudo apt install ./lo-shu-calculator_1.0.0_amd64.deb`. Instalarea la nivelul sistemului necesită drepturi de administrator. Pregătește dependențele înainte de deconectare. Pornește `lo-shu-calculator` din meniu sau terminal. Pentru dezinstalare folosește `sudo apt remove lo-shu-calculator`.
+Pe un sistem x64 compatibil din familia Debian poți instala pachetul cu `sudo apt install libgles2 ./lo-shu-calculator_1.0.0_amd64.deb`. Instalarea la nivelul sistemului necesită drepturi de administrator. Pregătește dependențele înainte de deconectare. Pornește `lo-shu-calculator` din meniu sau terminal. Pentru dezinstalare folosește `sudo apt remove lo-shu-calculator`.
 
 ## Python
 

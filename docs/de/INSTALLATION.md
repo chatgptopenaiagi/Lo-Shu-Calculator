@@ -24,6 +24,12 @@ SHA-256 des Zertifikats · `cafa263bba934d58a01b29e1a559bac42c9b60870e4318543213
 
 ## Linux
 
+Flutter lädt `libGLESv2.so.2` zur Laufzeit. Auch auf einem System mit Desktop-OpenGL kann diese Bibliothek fehlen. Installiere in diesem Fall `libgles2` vor dem ersten Start. Beim DEB-Paket der Version 1.0.0 fehlt der Eintrag in der Abhängigkeitsliste. Unter Ubuntu 24.04 mit funktionierender grafischer Sitzung installiert der folgende Befehl die zum Testen verwendeten Laufzeitbibliotheken.
+
+```sh
+sudo apt install libgtk-3-0t64 libegl1 libgl1 libgles2 libgl1-mesa-dri
+```
+
 Zielumgebung ist Ubuntu 24.04 mit GTK 3, glibc 2.39 oder kompatibler Version, grafischer Sitzung und funktionierendem OpenGL. Das x86_64-AppImage kann FUSE verwenden. Ohne diese Funktion nutze `APPIMAGE_EXTRACT_AND_RUN=1 ./Lo-Shu-Calculator-1.0.0-Linux-x86_64.AppImage`. Dieser zweite Weg wurde getestet.
 
 ```sh
@@ -39,7 +45,7 @@ tar -xzf Lo-Shu-Calculator-1.0.0-Linux-x86_64.tar.gz
 ./Lo-Shu-Calculator-1.0.0-Linux-x86_64/AppRun
 ```
 
-Auf einem kompatiblen Debian-basierten x64-System ist die Installation mit `sudo apt install ./lo-shu-calculator_1.0.0_amd64.deb` möglich. Diese systemweite Installation benötigt Administratorrechte. Stelle Abhängigkeiten vor dem Wechsel in den Offlinebetrieb bereit. Starte `lo-shu-calculator` über das Menü oder Terminal. Mit `sudo apt remove lo-shu-calculator` entfernst du das Paket.
+Auf einem kompatiblen Debian-basierten x64-System ist die Installation mit `sudo apt install libgles2 ./lo-shu-calculator_1.0.0_amd64.deb` möglich. Diese systemweite Installation benötigt Administratorrechte. Stelle Abhängigkeiten vor dem Wechsel in den Offlinebetrieb bereit. Starte `lo-shu-calculator` über das Menü oder Terminal. Mit `sudo apt remove lo-shu-calculator` entfernst du das Paket.
 
 ## Python
 

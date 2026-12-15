@@ -27,6 +27,8 @@
 | Linux ARM64 | [tar.gz](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/Lo-Shu-Calculator-1.0.0-Linux-arm64.tar.gz) | Ubuntu 24.04 prin emulare. |
 | Python ≥ 3.10 | [wheel](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/lo_shu_calculator-1.0.0-py3-none-any.whl) · [sdist](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/lo_shu_calculator-1.0.0.tar.gz) | Instalare fără internet într-un mediu Python 3.13 nou. |
 
+**Linux** · Pachetele Linux din v1.0.0 necesită GTK 3 și OpenGL ES. Pe Ubuntu 24.04 instalează `libgles2` dacă lipsește. Pachetul DEB inițial nu declară explicit această dependență.
+
 [Pachet complet](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/Lo-Shu-Calculator-1.0.0-Full-Package.zip) · [Cod sursă](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/Lo-Shu-Calculator-1.0.0-Source.zip) · [Documentație](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/Lo-Shu-Calculator-1.0.0-Documentation.zip) · [SHA-256](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/SHA256SUMS.txt) · [Raport de verificare](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/BUILD-VERIFICATION.json) · [Notele versiunii](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/RELEASE-NOTES.md)
 
 Verifică amprenta fișierului folosind [`SHA256SUMS.txt`](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/SHA256SUMS.txt).

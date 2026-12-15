@@ -2,6 +2,8 @@
 
 [Lo Shu Calculator](../../README.de.md)　/　[English](../LINUX.md) · [Română](../ro/LINUX.md) · **Deutsch**
 
+Die Flutter-Engine lädt OpenGL ES dynamisch. Fehlt diese Bibliothek, kann die Anwendung abbrechen, obwohl `ldd` alle direkt eingebundenen Bibliotheken findet. Das Archiv für v1.0.0 benötigt dieselben Grafikbibliotheken wie spätere Builds. Die [Installationsanleitung](INSTALLATION.md) enthält den Ubuntu-Befehl. Die automatisierten Tests prüfen die Abhängigkeiten neu erstellter Debian-Pakete und laden die Bibliothek auf den Systemen für die Downloadprüfung.
+
 ## Zwei Wege zum Paket
 
 Verwende die PowerShell-Befehle auf einem Docker-System mit der gewünschten Architektur. Das Projektabbild basiert auf Ubuntu 24.04, installiert die Werkzeuge und prüft die Git-Revision von Flutter. Alternativ kannst du die Bash-Befehle in einer vorbereiteten Linux-Umgebung auf der Zielarchitektur ausführen. Die Pakete stehen im [Containerrezept](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/blob/main/scripts/linux.Dockerfile).

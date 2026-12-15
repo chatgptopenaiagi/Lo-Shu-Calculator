@@ -2,6 +2,8 @@
 
 [Lo Shu Calculator](../../README.ro.md)　/　[English](../LINUX.md) · **Română** · [Deutsch](../de/LINUX.md)
 
+Motorul Flutter încarcă dinamic OpenGL ES. Aplicația se poate opri chiar dacă `ldd` găsește toate bibliotecile legate direct. Arhiva v1.0.0 necesită aceleași biblioteci grafice ca versiunile ulterioare. [Ghidul de instalare](INSTALLATION.md) include comanda pentru Ubuntu. Testele automate verifică lista de dependențe a pachetelor Debian nou create și încarcă biblioteca pe sistemele care testează fișierele descărcate.
+
 ## Două variante de compilare
 
 Rulează comenzile PowerShell pe o gazdă Docker care poate executa arhitectura aleasă. Imaginea proiectului pornește de la Ubuntu 24.04, instalează instrumentele și verifică revizia Flutter din Git. Alternativ, rulează comenzile Bash direct pe arhitectura țintă, într-un mediu Linux pregătit. [Rețeta containerului](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/blob/main/scripts/linux.Dockerfile) indică pachetele necesare.

@@ -48,9 +48,10 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libgtk-3-0t64 libegl1 libgl1 \
+          sudo apt-get install -y --no-install-recommends libgtk-3-0t64 libegl1 libgl1 libgles2 \
             libgl1-mesa-dri xvfb xauth xdotool imagemagick libcanberra-gtk3-module \
             desktop-file-utils fonts-dejavu-core dbus-x11 at-spi2-core
+          python -c "from ctypes import CDLL; CDLL('libGLESv2.so.2')"
       - name: Verify the committed digests and run the installed application tests
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}

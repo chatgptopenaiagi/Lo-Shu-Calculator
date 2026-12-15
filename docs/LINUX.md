@@ -2,6 +2,8 @@
 
 [Lo Shu Calculator](../README.md)　/　**English** · [Română](ro/LINUX.md) · [Deutsch](de/LINUX.md)
 
+The Flutter engine loads OpenGL ES dynamically. Its absence can cause an abort even if `ldd` finds every directly linked library. The v1.0.0 archive needs the same graphics libraries as later builds. The [installation guide](INSTALLATION.md) includes the command for Ubuntu. CI checks the dependency field of newly built Debian packages and loads the library on the download runners.
+
 ## Two build paths
 
 Use the PowerShell commands on a Docker host with the required architecture available. The project image starts from Ubuntu 24.04, installs the toolchain and checks the Flutter Git revision. Alternatively, run the Bash commands on the target architecture in a prepared Linux environment. See [the container recipe](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/blob/main/scripts/linux.Dockerfile) for packages.

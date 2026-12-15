@@ -71,7 +71,7 @@ Architecture: amd64
 Maintainer: Lo Shu Calculator contributors <207417324+chatgptopenaiagi@users.noreply.github.com>
 Homepage: https://github.com/chatgptopenaiagi/Lo-Shu-Calculator
 Installed-Size: $(du -sk deb/opt | cut -f1)
-Depends: libgtk-3-0t64 | libgtk-3-0, libglib2.0-0t64 | libglib2.0-0, libc6 (>= 2.39), libstdc++6, libegl1, libgl1, libepoxy0, libfontconfig1, libwayland-egl1, zlib1g
+Depends: libgtk-3-0t64 | libgtk-3-0, libglib2.0-0t64 | libglib2.0-0, libc6 (>= 2.39), libstdc++6, libegl1, libgl1, libgles2, libepoxy0, libfontconfig1, libwayland-egl1, zlib1g
 Description: Offline Nine Star Ki and Lo Shu calculator
  Explore signed integer years, compare profiles and study a magic square.
 EOF

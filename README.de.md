@@ -27,6 +27,8 @@
 | Linux ARM64 | [tar.gz](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/Lo-Shu-Calculator-1.0.0-Linux-arm64.tar.gz) | Ubuntu 24.04 unter Emulation. |
 | Python ≥ 3.10 | [wheel](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/lo_shu_calculator-1.0.0-py3-none-any.whl) · [sdist](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/lo_shu_calculator-1.0.0.tar.gz) | Offline-Installation in einer neuen Python-3.13-Umgebung. |
 
+**Linux** · Die Linux-Pakete von v1.0.0 benötigen GTK 3 und OpenGL ES. Installiere unter Ubuntu 24.04 bei Bedarf `libgles2`. Das ursprüngliche DEB-Paket führt diese Abhängigkeit nicht ausdrücklich auf.
+
 [Gesamtpaket](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/Lo-Shu-Calculator-1.0.0-Full-Package.zip) · [Quellcode](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/Lo-Shu-Calculator-1.0.0-Source.zip) · [Dokumentation](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/Lo-Shu-Calculator-1.0.0-Documentation.zip) · [SHA-256](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/SHA256SUMS.txt) · [Prüfbericht](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/BUILD-VERIFICATION.json) · [Versionshinweise](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/RELEASE-NOTES.md)
 
 Vergleiche die Prüfsumme der Datei mit dem Eintrag in [`SHA256SUMS.txt`](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/download/v1.0.0/SHA256SUMS.txt).
