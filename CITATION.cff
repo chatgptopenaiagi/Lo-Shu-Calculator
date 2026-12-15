@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the software and its version if you use it in your work."
+title: "Lo Shu Calculator"
+type: software
+authors:
+  - name: "Lo Shu Calculator contributors"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/chatgptopenaiagi/Lo-Shu-Calculator"
+url: "https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/releases/tag/v1.0.0"
+abstract: "Offline Nine Star Ki annual arithmetic, Lo Shu square exploration and multilingual educational profiles."
+keywords:
+  - magic square
+  - modular arithmetic
+  - Nine Star Ki
+  - Lo Shu

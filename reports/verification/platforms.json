@@ -1,0 +1,188 @@
+{
+  "schema": "lo-shu-platforms/1",
+  "status": "PASS",
+  "scope": "Local acceptance of the 13 named files in the tested environments. See limitations for all unverified targets. No hosted results are inferred from these measurements.",
+  "version": "1.0.0",
+  "release_signing": {
+    "windows_authenticode": "UNSIGNED",
+    "android_signer_sha256": "cafa263bba934d58a01b29e1a559bac42c9b60870e431854321372494f6d9617",
+    "android_identity": "Dedicated RSA-4096 release certificate. Signing key excluded from source and release."
+  },
+  "tests": {
+    "status": "PASS",
+    "pytest": 142,
+    "flutter": 19,
+    "flutter_analyze": "PASS",
+    "formatting_and_ruff": "PASS",
+    "windows_python_examples_from_nine_documents": 60,
+    "locales": [
+      "en",
+      "ro",
+      "de"
+    ],
+    "localized_profiles": 27,
+    "decimal_digits_benchmark": 1000000,
+    "desktop_self_test": "First frame, local logo and nine illustrations, profile data in all languages, sample mathematics, six exports and PDF rasterization."
+  },
+  "windows": {
+    "status": "PASS",
+    "os": "Windows 11 x64 10.0.29716.1013",
+    "artifacts": [
+      "per-user NSIS installer",
+      "portable ZIP"
+    ],
+    "checks": [
+      "Extracted ZIP and installer payload comparison",
+      "Ran both desktop self-tests",
+      "Registered per-user installation and shortcut, launched it and uninstalled it",
+      "An unrelated synthetic file placed in the test installation survived uninstall"
+    ]
+  },
+  "android": {
+    "status": "PASS",
+    "package": "io.github.chatgptopenaiagi.lo_shu_calculator",
+    "version_code": 1,
+    "min_sdk": 24,
+    "target_sdk": 36,
+    "checks": [
+      "apksigner on all four APKs with one matching signer",
+      "16 KiB zipalign, aapt launcher, ABI and permission checks",
+      "No INTERNET or general storage permission",
+      "jarsigner and bundletool 1.18.3 validation on AAB",
+      "Local file creation and independent DOCX inspection",
+      "Android print preview for three A4 pages and Android share chooser"
+    ],
+    "runtime": [
+      {
+        "variant": "universal",
+        "host": "Android 17 API 37 x86_64 emulator",
+        "date": "2001-02-04",
+        "number": 8
+      },
+      {
+        "variant": "x86_64",
+        "host": "Android 17 API 37 x86_64 emulator",
+        "date": "2001-02-03",
+        "number": 9
+      },
+      {
+        "variant": "arm64-v8a",
+        "host": "Android 17 API 37 x86_64 emulator with ARM translation",
+        "date": "0001-01-01",
+        "adjusted_year": 0,
+        "number": 2
+      },
+      {
+        "variant": "armeabi-v7a",
+        "host": "Android 11 API 30 x86_64 emulator with ARM translation",
+        "date": "1600-02-29",
+        "number": 4
+      },
+      {
+        "variant": "bundletool universal APK generated from the signed AAB",
+        "host": "Android 17 API 37 x86_64 emulator",
+        "date": "9999-12-31",
+        "number": 2,
+        "hypothetical": true
+      }
+    ]
+  },
+  "linux": {
+    "status": "PASS",
+    "os": "Ubuntu 24.04 in disposable containers, GTK 3, Xvfb, Mesa software rendering, test container networking disabled",
+    "x86_64": [
+      "tar.gz startup and desktop self-test",
+      "AppImage extracted contents and extract-and-run desktop self-test",
+      "Debian package installed with dpkg in a disposable container and launched",
+      "Interactive profiles, comparison, language switching, square, explorer, data clearing",
+      "GTK Print to File and PDF file selection"
+    ],
+    "arm64": [
+      "tar.gz launch and desktop self-test under QEMU aarch64",
+      "Ordinary application window capture with artwork"
+    ]
+  },
+  "python": {
+    "status": "PASS",
+    "os": "Windows 11 x64",
+    "runtime": "CPython 3.13.18",
+    "checks": [
+      "PEP 517 source distribution, wheel built from sdist",
+      "New virtual environment, offline installation of the wheel with no dependencies",
+      "Public API, entry points, 13 CLI examples, one million decimal digits",
+      "Documentation samples rerun from installed wheel"
+    ]
+  },
+  "limitations": [
+    {
+      "status": "PARTIAL",
+      "scope": "Printer and share integration through native dialogs, Android document save and Linux print to PDF."
+    },
+    {
+      "status": "SKIPPED",
+      "scope": "No external sharing recipient or physical printer used."
+    },
+    {
+      "status": "UNVERIFIED",
+      "scope": "Windows 10, physical Android devices including Vivo V50 Lite 5G, shipped ARM packages on native devices, Android versions other than API 30/37, FUSE mounting, other Linux distributions, and a full human assistive-technology audit."
+    },
+    {
+      "status": "UNVERIFIED",
+      "scope": "Scientific prediction of individual personality or destiny. No such claim is made."
+    }
+  ],
+  "files": {
+    "Lo-Shu-Calculator-1.0.0-Windows-x64.exe": {
+      "bytes": 20047712,
+      "sha256": "b09af394bccdaba42f626496dd61590949bdca8216bbb27eef730c6ef83f8943"
+    },
+    "Lo-Shu-Calculator-1.0.0-Windows-Portable.zip": {
+      "bytes": 24661078,
+      "sha256": "459b7adf144db4ad0bba84098201db9f0393376d8cd0386ca0b6bfd6dc8e11e8"
+    },
+    "Lo-Shu-Calculator-1.0.0-Android.apk": {
+      "bytes": 66299941,
+      "sha256": "634a5bfd70cb1c0efb22e8c2ae6d19977b1ffa639b30792d2bf364615d3c305b"
+    },
+    "Lo-Shu-Calculator-1.0.0-Android-arm64-v8a.apk": {
+      "bytes": 26938667,
+      "sha256": "0d1bdc2fe1be833bbfc33b61f66e5b02307db6611c3ec797be3ddcccb9cec871"
+    },
+    "Lo-Shu-Calculator-1.0.0-Android-armeabi-v7a.apk": {
+      "bytes": 25394211,
+      "sha256": "1890a8b440481823850cad596f15f654801c5a3bfc2a5cd2b7dbe34dd530e6aa"
+    },
+    "Lo-Shu-Calculator-1.0.0-Android-x86_64.apk": {
+      "bytes": 28321541,
+      "sha256": "1d360fcd2aa506ecaac877ead7554f7c28cfa2b064a6aa53ba0c35a3717b5ba2"
+    },
+    "Lo-Shu-Calculator-1.0.0-Android.aab": {
+      "bytes": 64778950,
+      "sha256": "3404eb7286affff2ce3c4ad980b1cb1e7886623dcee617ba8581166e53328776"
+    },
+    "Lo-Shu-Calculator-1.0.0-Linux-x86_64.AppImage": {
+      "bytes": 27417080,
+      "sha256": "eccd92c43937c337bab5aa96fbb74869f611c5be5f6e931b35319c8f1d8d1f1f"
+    },
+    "Lo-Shu-Calculator-1.0.0-Linux-x86_64.tar.gz": {
+      "bytes": 21998796,
+      "sha256": "6f9b58c346f9d94dc8a153d8877b0808a9763bb1ae055eb531eb1a68936de399"
+    },
+    "Lo-Shu-Calculator-1.0.0-Linux-arm64.tar.gz": {
+      "bytes": 21420986,
+      "sha256": "5bcae1cd1ae6fda1371ad8023d2a86c2c7b153282b537ae0956ce5c989b79aac"
+    },
+    "lo-shu-calculator_1.0.0_amd64.deb": {
+      "bytes": 18853168,
+      "sha256": "021cc7bbbec502ccba8095df28ec25b55e9927b0d4953b332d2fd14e684ead8a"
+    },
+    "lo_shu_calculator-1.0.0-py3-none-any.whl": {
+      "bytes": 56309,
+      "sha256": "15a8dff80b52f4df58113adf32f8a6ae3c312edad38dea917316cc28e4cd80a3"
+    },
+    "lo_shu_calculator-1.0.0.tar.gz": {
+      "bytes": 60111,
+      "sha256": "43ffcdf931db5fb0a343bbafa6dbe9f49fa43f8fffdc333ba29bcc325eb43b66"
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Artwork provenance
 
+[Lo Shu Calculator](../README.md)　/　**English** · [Română](ro/ARTWORK.md) · [Deutsch](de/ARTWORK.md)
+
 The nine landscape prints in `app/assets/art/1.jpg` through `9.jpg` were generated for this project with the built-in OpenAI image generation tool. No reference images, third-party illustrations or lecture material were supplied to the tool. High-quality JPEGs keep the offline bundle compact. The app logo, the trigrams and the element emblems are built separately as geometry. The illustrations are offered under the project license to the extent rights exist.
 
 ## Prompt set
