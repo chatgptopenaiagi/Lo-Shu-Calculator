@@ -28,3 +28,5 @@ Erstelle einen Entwurf für den geprüften Commit. Lade alle 19 Dateien einzeln 
 ```
 
 Die öffentliche Prüfung lädt alle Dateien anonym herunter, bestätigt Sichtbarkeit und Tag-Revision und prüft Bericht, Archivinhalte, Verweise und beide Prüfsummenlisten. Sie vergleicht mit den lokalen Dateien und schreibt `.work/public-check.json`. Der [Veröffentlichungsworkflow](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/actions/workflows/release.yml) prüft den Download unabhängig ohne lokalen Build. Archiviere die Nachweise privat. Dokumentiere einen Fehler in einer veröffentlichten Datei und veröffentliche die Korrektur unter einem neuen Tag.
+
+Nach der Archivprüfung startet der Workflow die heruntergeladenen Desktop-Pakete auf gehosteten Systemen mit Windows x64, Linux x86_64 und Linux ARM64. Vor der Ausführung gleicht jeder Runner Größe und SHA-256 mit den Werten aus dem ausgecheckten Quellcode ab. Das Ergebnis steht im jeweiligen Lauf. Für den lokalen Test auf einem vorbereiteten Desktop nutze `python scripts/retest_downloads.py --local dist`.

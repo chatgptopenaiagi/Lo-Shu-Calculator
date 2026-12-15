@@ -28,3 +28,5 @@ Creează o ciornă la revizia verificată. Încarcă cele 19 fișiere individual
 ```
 
 Verificarea publică descarcă anonim fiecare fișier, confirmă vizibilitatea și revizia etichetei, apoi verifică raportul, conținutul arhivelor, legăturile și ambele liste de sume. Compară cu fișierele locale și scrie `.work/public-check.json`. [Fluxul de publicare](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/actions/workflows/release.yml) repetă independent verificarea fără o compilare locală. Păstrează dovezile în privat. Dacă un fișier publicat are un defect, documentează problema și publică o versiune corectată cu o etichetă nouă.
+
+După verificarea arhivelor, fluxul pornește pachetele descărcate pe sisteme de test găzduite cu Windows x64, Linux x86_64 și Linux ARM64. Fiecare sistem compară dimensiunea și suma SHA-256 cu valorile din codul sursă verificat înainte de execuție. Consultă rezultatul fiecărei rulări. Pentru a repeta testul local, folosește `python scripts/retest_downloads.py --local dist` pe un sistem de test pregătit.

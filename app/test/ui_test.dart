@@ -157,6 +157,23 @@ void main() {
     expect(find.text('3/9 ≈ 33,33%'), findsOneWidget);
   });
 
+  for (final code in ['en', 'ro', 'de']) {
+    testWidgets('Home contrast in $code on phone and desktop', (t) async {
+      final session = await t.launch(width: 412, height: 915, language: code);
+      for (final dark in [true, false]) {
+        session.update(() => session.dark = dark);
+        for (final frame in [const Size(412, 915), const Size(1240, 820)]) {
+          await t.size(frame.width, frame.height);
+          await expectLater(
+            t,
+            meetsGuideline(textContrastGuideline),
+            reason: '$code dark=$dark viewport=$frame',
+          );
+        }
+      }
+    });
+  }
+
   testWidgets('Motion controls and comparison of two periods', (t) async {
     final s = await t.launch(width: 1240, height: 910, language: 'ro');
     await t.tapKey('square');

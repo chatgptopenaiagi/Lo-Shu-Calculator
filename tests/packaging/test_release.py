@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import audit
 import release
 import release_files as r
+import retest_downloads as retest
 
 
 @pytest.mark.parametrize(
@@ -139,3 +140,23 @@ def test_native_packages_exclude_private_inputs():
         archive.writestr("folder/hidden.KeyStore", b"example")
         with pytest.raises(ValueError, match="Private input"):
             r.check_private_inputs(archive)
+
+
+def test_native_downloads_are_disjoint_and_complete():
+    windows = retest.platform_files("win32", "AMD64")
+    arm = retest.platform_files("linux", "aarch64")
+    x64 = retest.platform_files("linux", "x86_64")
+    assert windows == r.GROUPS["Windows"]
+    assert len(arm) == 1 and arm[0].endswith("arm64.tar.gz")
+    assert not set(x64).intersection(arm)
+    assert set(arm + x64) == set(r.GROUPS["Linux"])
+    with pytest.raises(ValueError):
+        retest.platform_files("linux", "i386")
+
+
+def test_unreviewed_download_rejected_before_launch(tmp_path):
+    dest = tmp_path / "test" / r.WHEEL
+    dest.parent.mkdir()
+    (tmp_path / r.WHEEL).write_bytes(b"unexpected content")
+    with pytest.raises(ValueError, match="Unreviewed payload"):
+        retest.stage(dest, "v1.0.0", tmp_path, {"bytes": 18, "sha256": "0" * 64})

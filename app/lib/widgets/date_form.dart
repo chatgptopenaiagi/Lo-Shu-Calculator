@@ -174,7 +174,7 @@ class _DateFormState extends State<DateForm> {
             },
           ),
           smallGap,
-          Caption(t('civilHelp')),
+          Text(t('civilHelp'), style: context.type.bodyMedium),
           if (error != null) ...[smallGap, Note(t(error!), error: true)],
           gap,
           ordered(

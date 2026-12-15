@@ -28,3 +28,5 @@ Use a draft attached to the reviewed commit. Upload the 19 files individually. C
 ```
 
 The public check downloads every asset anonymously, verifies public visibility, resolves the tag and checks the receipt, archive contents, links and both sets of hashes. It compares with local files and writes `.work/public-check.json`. The [release workflow](https://github.com/chatgptopenaiagi/Lo-Shu-Calculator/actions/workflows/release.yml) independently runs the download verification without a local build. Archive the evidence privately. If a published file is defective, document the issue and release a corrected version under a new tag.
+
+After the archive checks, the workflow launches the downloaded desktop packages on hosted Windows x64, Linux x86_64 and Linux ARM64. Each runner compares the size and SHA-256 with the values in the checked-out source before executing a package. Consult the specific run for its result. To repeat the launch locally, use `python scripts/retest_downloads.py --local dist` on a prepared desktop test host.

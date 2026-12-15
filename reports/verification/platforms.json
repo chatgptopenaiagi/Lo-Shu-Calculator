@@ -10,8 +10,8 @@
   },
   "tests": {
     "status": "PASS",
-    "pytest": 143,
-    "flutter": 19,
+    "pytest": 145,
+    "flutter": 22,
     "flutter_analyze": "PASS",
     "formatting_and_ruff": "PASS",
     "windows_python_examples_from_nine_documents": 60,
@@ -25,7 +25,8 @@
     "desktop_self_test": "First frame, local logo and nine illustrations, profile data in all languages, sample mathematics, six exports and PDF rasterization.",
     "rebuilt_sdist_pytest": 106,
     "rebuilt_sdist_matching_wheel_members": 21,
-    "package_audit": "Reviewed tracked files, scanned binaries for credentials and private paths, and rebuilt Windows and Android packages from a neutral staging root."
+    "package_audit": "Reviewed tracked files, scanned binaries for credentials and private paths, and rebuilt Windows and Android packages from a neutral staging root.",
+    "contrast": "Flutter text contrast guideline on home, 3 languages × 2 themes × 2 viewport sizes, on Windows and Ubuntu"
   },
   "windows": {
     "status": "PASS",
@@ -54,7 +55,8 @@
       "jarsigner and bundletool 1.18.3 validation on AAB",
       "Local file creation and independent DOCX inspection",
       "Android print preview for three A4 pages and Android share chooser",
-      "Installed APK SHA-256 matched local input for each variant and bundle-derived APK"
+      "Installed APK SHA-256 matched local input for each variant and bundle-derived APK",
+      "In airplane mode, date entry and calculation on all five installations, German DOCX text and original Fire artwork verified"
     ],
     "runtime": [
       {
@@ -80,8 +82,7 @@
         "variant": "armeabi-v7a",
         "host": "Android 11 API 30 x86_64 emulator with ARM translation",
         "date": "1600-02-29",
-        "number": 4,
-        "note": "On first translated launch the activity manager wait timed out under concurrent compilation. The app opened and calculated the expected profile. A repeat process launch reported status OK in 6338 ms."
+        "number": 4
       },
       {
         "variant": "bundletool universal APK generated from the signed AAB",
@@ -89,7 +90,7 @@
         "date": "9999-12-31",
         "number": 2,
         "hypothetical": true,
-        "derived_apk_sha256": "efe5f35655389ad938212e52e81d4c2753474b448b5a726ad022c2c814395c91"
+        "derived_apk_sha256": "8b3a5a9ced165f61080abfc86278f57f83103dad7fef70788ae79ed7e65973b5"
       }
     ]
   },
@@ -101,7 +102,8 @@
       "AppImage extracted contents and extract-and-run desktop self-test",
       "Debian package installed with dpkg in a disposable container and launched",
       "Interactive profiles, comparison, language switching, square, explorer, data clearing",
-      "GTK Print to File and PDF file selection"
+      "GTK Print to File and PDF file selection",
+      "The saved and printed reports had three A4 pages and identical extracted text"
     ],
     "arm64": [
       "tar.gz launch and desktop self-test under QEMU aarch64",
@@ -139,48 +141,48 @@
   ],
   "files": {
     "Lo-Shu-Calculator-1.0.0-Windows-x64.exe": {
-      "bytes": 20051574,
-      "sha256": "a692befe44571c8f5c170ebb8720dc51ec3e4dadca487b6e580afb9d88606e75"
+      "bytes": 20045892,
+      "sha256": "5b0b341b78eada6aafef39927e2a29d224c10a6df268464f9177b9050f4f3e14"
     },
     "Lo-Shu-Calculator-1.0.0-Windows-Portable.zip": {
-      "bytes": 24660891,
-      "sha256": "1033eb5a171f323015a8ec1e029dd3a9694ed7b54c79174c0944ad5dc12225e2"
+      "bytes": 24661099,
+      "sha256": "8264ad4fe403b844e51031c364f16c113d331f38ae50e2cbefc2dbe2ffd69faa"
     },
     "Lo-Shu-Calculator-1.0.0-Android.apk": {
       "bytes": 66299941,
-      "sha256": "b3afcffd3625dbf65da6551043c213894bcfa0470258b1839f60c623fae368e3"
+      "sha256": "a25ec207503af0fb154d1f8473b530cc5e984fe346ff96769781541ccfe0c528"
     },
     "Lo-Shu-Calculator-1.0.0-Android-arm64-v8a.apk": {
       "bytes": 26938667,
-      "sha256": "01cf2a5b100e9743d81544a75e91d61c6153e91f0a30746fd93e63d7a46670e9"
+      "sha256": "94462d2d212a129cfbe0556bce5c8deba5c17798cfdf4ec29c770bfcb8533595"
     },
     "Lo-Shu-Calculator-1.0.0-Android-armeabi-v7a.apk": {
       "bytes": 25394211,
-      "sha256": "04c9bbc102b2ec929d9366b9ccbdcfacdcb6a58984784201b2b534b573ec7b43"
+      "sha256": "6ec593247ec5500387ee96fc1123f14a37dc692d069eb91c7fea2b94099f5363"
     },
     "Lo-Shu-Calculator-1.0.0-Android-x86_64.apk": {
       "bytes": 28321541,
-      "sha256": "d2411e45b8e1c58f509deb94d404e700a6a79140c0a3c4a0cc9d32e1abc61a18"
+      "sha256": "08e8210975b53374994a50d417eebf5ed50d1d37c9e0cfbfd65f80832ff060ea"
     },
     "Lo-Shu-Calculator-1.0.0-Android.aab": {
-      "bytes": 64778731,
-      "sha256": "170714a7860b7ff95ac42982be8595ea94e1eb227a449b32ed3db7b5e81402b3"
+      "bytes": 64777200,
+      "sha256": "cf9e7eee3309289b26e0262ad1d5486a116ed65443db2c7a43f52a46621c8228"
     },
     "Lo-Shu-Calculator-1.0.0-Linux-x86_64.AppImage": {
       "bytes": 27417080,
-      "sha256": "eccd92c43937c337bab5aa96fbb74869f611c5be5f6e931b35319c8f1d8d1f1f"
+      "sha256": "926af5e4668b18d1e80d0541ab71baf7718e8756c221d460bf15b381fe41c8a3"
     },
     "Lo-Shu-Calculator-1.0.0-Linux-x86_64.tar.gz": {
-      "bytes": 21998796,
-      "sha256": "6f9b58c346f9d94dc8a153d8877b0808a9763bb1ae055eb531eb1a68936de399"
+      "bytes": 21999737,
+      "sha256": "a8fda0842e921594f200d0a6b8e3cce512cc20b3b04130227588be7faaa59e8b"
     },
     "Lo-Shu-Calculator-1.0.0-Linux-arm64.tar.gz": {
-      "bytes": 21420986,
-      "sha256": "5bcae1cd1ae6fda1371ad8023d2a86c2c7b153282b537ae0956ce5c989b79aac"
+      "bytes": 21421446,
+      "sha256": "4d3efbd8fa4513d22704279181a628a215c66baff93e2dcda8da734e2d965963"
     },
     "lo-shu-calculator_1.0.0_amd64.deb": {
-      "bytes": 18853168,
-      "sha256": "021cc7bbbec502ccba8095df28ec25b55e9927b0d4953b332d2fd14e684ead8a"
+      "bytes": 18853632,
+      "sha256": "7c4ecd0d855118bc9a3c07b81a3c2202163a9af3459c1f7da1fb7e6cc7f9a43e"
     },
     "lo_shu_calculator-1.0.0-py3-none-any.whl": {
       "bytes": 56309,

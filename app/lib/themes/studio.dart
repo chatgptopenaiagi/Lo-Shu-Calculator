@@ -77,9 +77,9 @@ ThemeData studio(bool dark) {
       color: foreground,
     ),
     bodySmall: base.textTheme.bodySmall!.copyWith(
-      fontSize: 14.5,
+      fontSize: 15,
       height: 1.36,
-      color: muted,
+      color: foreground,
     ),
     labelLarge: TextStyle(
       fontFamily: 'Source Sans',
