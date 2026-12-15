@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "reports": 30,
+  "formats": 6,
+  "report_files": 180,
+  "year_table_files": 6,
+  "pdf_A4_pages": 90,
+  "locales": [
+    "en",
+    "ro",
+    "de"
+  ]
+}

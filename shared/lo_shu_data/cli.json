@@ -1,0 +1,26 @@
+{
+  "en": {
+    "cliSyntax": "Invalid command or option. Run lo-shu --help for examples.",
+    "limitHelp": "Use --limit to stop after a positive number of matches.",
+    "cliMath": "Check both arithmetic methods and all eight squares",
+    "cliJSON": "With --format json, ranges produce one JSON object per line. Years are decimal strings.",
+    "cliNumber": "Choose a number from 1 to 9.",
+    "cliDate": "Enter a valid date in YYYY-MM-DD format (years 0001–9999)."
+  },
+  "ro": {
+    "cliSyntax": "Comandă sau opțiune nevalidă. Rulează lo-shu --help --language ro pentru exemple.",
+    "limitHelp": "Folosește --limit cu un număr pozitiv de rezultate.",
+    "cliMath": "Verifică ambele metode de calcul și toate cele opt pătrate",
+    "cliJSON": "Cu --format json, intervalele produc un obiect JSON pe linie. Anii sunt șiruri de cifre în baza zece, cu semn dacă este cazul.",
+    "cliNumber": "Alege un număr de la 1 la 9.",
+    "cliDate": "Introdu o dată validă în format AAAA-LL-ZZ (anii 0001–9999)."
+  },
+  "de": {
+    "cliSyntax": "Ungültiger Befehl oder Parameter. Beispiele liefert lo-shu --help --language de.",
+    "limitHelp": "Mit --limit lässt sich die Anzahl der Treffer auf eine positive Zahl begrenzen.",
+    "cliMath": "Beide Rechenwege und alle acht Quadrate prüfen",
+    "cliJSON": "Mit --format json liefern Bereiche ein JSON-Objekt pro Zeile. Jahreszahlen werden als Dezimalzeichenfolgen ausgegeben.",
+    "cliNumber": "Wähle eine Zahl von 1 bis 9.",
+    "cliDate": "Gib ein gültiges Datum im Format JJJJ-MM-TT ein (Jahre 0001–9999)."
+  }
+}

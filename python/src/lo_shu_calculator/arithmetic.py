@@ -78,13 +78,12 @@ def explain_year(year: Year) -> dict:
     digits = text.lstrip("-")
     while len(digits) > 1:
         total = str(sum(ord(d) - 48 for d in digits))
-        expr = " + ".join(digits) if len(digits) <= 64 else "Σ digits(|Y|)"
+        expr = " + ".join(digits) if len(digits) <= 64 else "Σ |Y|"
         steps.append(f"{expr} = {total}")
         digits = total
     root = int(digits)
     if text.startswith("-"):
         root = -root
-        steps.append(f"−{digits} = {root}")
     difference = 11 - root
     label = f"({root})" if root < 0 else str(root)
     steps.append(f"11 − {label} = {difference}")

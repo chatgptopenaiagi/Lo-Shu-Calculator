@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lo Shu python v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "lo-shu/1"
+    },
+    "version": {
+      "const": "1.0.0"
+    },
+    "result": {
+      "description": "Command or API result. Integer years in CLI year records use decimal strings."
+    }
+  },
+  "required": [
+    "schema",
+    "version",
+    "result"
+  ],
+  "additionalProperties": false
+}

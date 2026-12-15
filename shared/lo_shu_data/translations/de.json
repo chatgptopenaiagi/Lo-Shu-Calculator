@@ -67,7 +67,7 @@
     "discover": "Entdecke deine Nine-Star-Ki-Zahl",
     "lead": "Gib ein Datum ein, um Jahreszahl, Symbol und Platz im Lo-Shu-Quadrat zu erkunden.",
     "birthDate": "Geburtsdatum",
-    "name": "Name (optional)",
+    "name": "Name (freiwillig)",
     "day": "Tag",
     "month": "Monat",
     "year": "Jahr",
@@ -255,6 +255,22 @@
     "openSquare": "Lo-Shu-Quadrat öffnen",
     "jump": "Zum Jahr",
     "yearsUnit": "Jahre",
-    "calculated": "Ergebnis"
+    "calculated": "Ergebnis",
+    "shortened": "Lange Werte werden hier gekürzt angezeigt. JSON und CSV enthalten alle Ziffern.",
+    "viewResult": "Ergebnis ansehen",
+    "groupSelect": "Wähle zwei Personen für den Vergleich. Quadrat und Summen berücksichtigen die ganze Gruppe.",
+    "compared": "Personen auf diesem Feld",
+    "choosePerson": "Person auswählen",
+    "previous": "Zurück",
+    "moreNext": "Weiter",
+    "pressNumber": "Wähle eine Zahl, um ihr Porträt zu lesen.",
+    "nextYear": "Nächstes Jahr",
+    "technical": "Jahreszahl und Berechnung",
+    "printFailure": "Dieser Drucker ist nicht verfügbar. Wähle einen anderen Drucker oder exportiere die PDF-Datei.",
+    "chapterTwo": "Das Symbol verstehen",
+    "chapterThree": "Anregungen für den Alltag",
+    "exportOffset": "Beide Jahre exportieren",
+    "zoomOut": "Verkleinern",
+    "zoomIn": "Vergrößern"
   }
 }

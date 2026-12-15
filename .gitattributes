@@ -6,3 +6,6 @@
 *.ttf binary
 *.ico binary
 *.jar binary
+# Preserve upstream license text verbatim.
+assets/licenses/* -whitespace
+app/assets/fonts/*OFL* -whitespace

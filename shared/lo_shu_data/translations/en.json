@@ -64,7 +64,7 @@
   },
   "strings": {
     "home": "Home",
-    "discover": "Discover your Nine Star Ki number",
+    "discover": "Discover your Nine Star Ki number",
     "lead": "Enter a date to explore its annual number, symbol and place in the Lo Shu square.",
     "birthDate": "Date of birth",
     "name": "Name (optional)",
@@ -255,6 +255,22 @@
     "openSquare": "Open Lo Shu square",
     "jump": "Go to year",
     "yearsUnit": "years",
-    "calculated": "Result"
+    "calculated": "Result",
+    "shortened": "Long values are abbreviated here. JSON and CSV keep every digit.",
+    "viewResult": "View result",
+    "groupSelect": "Choose the two people to compare. The square and totals include the whole group.",
+    "compared": "People in this position",
+    "choosePerson": "Choose a person",
+    "previous": "Previous",
+    "moreNext": "Next",
+    "pressNumber": "Select any number to read its portrait.",
+    "nextYear": "Next year",
+    "technical": "Annual number and calculation",
+    "printFailure": "This printer is unavailable. Try another printer or export the PDF.",
+    "chapterTwo": "Reading the symbol",
+    "chapterThree": "Everyday reflections",
+    "exportOffset": "Export both years",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in"
   }
 }

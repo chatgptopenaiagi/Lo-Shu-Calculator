@@ -1,0 +1,5 @@
+include python/README.md
+include LICENSE
+recursive-include python/tests *.py
+recursive-include shared/test-vectors *.json
+recursive-include shared/schemas *.json

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>Lo Shu Calculator</title>
+<defs>
+<radialGradient id="sky"><stop stop-color="#184162"/><stop offset="1" stop-color="#091A31"/></radialGradient>
+<radialGradient id="glow"><stop stop-color="#ffdf84" stop-opacity=".85"/><stop offset="1" stop-color="#ffc95c" stop-opacity="0"/></radialGradient>
+<linearGradient id="pearl" x2="60%" y2="100%"><stop stop-color="#fffdea"/><stop offset="1" stop-color="#ecad4c"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#sky)"/>
+<g transform="">
+<path d="M116 116H396V396H116ZM116 116L396 396M396 116L116 396M256 116V396M116 256H396"
+ fill="none" stroke="#f4cb82" stroke-width="4" opacity=".54"/>
+<circle cx="256" cy="256" r="209" stroke="#f7cf8e" stroke-width="4" fill="none"/>
+<path d="M256 256C166 134 76 183 76 256S166 378 256 256S436 134 436 256S346 378 256 256"
+ stroke="#F2C875" fill="none" stroke-width="10" stroke-linecap="round"/>
+<circle cx="116" cy="116" r="46.28" fill="url(#glow)"/><circle cx="116" cy="116" r="17.8" fill="url(#pearl)" stroke="#ffedb5" stroke-width="2"/><circle cx="256" cy="116" r="61.879999999999995" fill="url(#glow)"/><circle cx="256" cy="116" r="23.799999999999997" fill="url(#pearl)" stroke="#ffedb5" stroke-width="2"/><circle cx="396" cy="116" r="40.04" fill="url(#glow)"/><circle cx="396" cy="116" r="15.4" fill="url(#pearl)" stroke="#ffedb5" stroke-width="2"/><circle cx="116" cy="256" r="43.160000000000004" fill="url(#glow)"/><circle cx="116" cy="256" r="16.6" fill="url(#pearl)" stroke="#ffedb5" stroke-width="2"/><circle cx="256" cy="256" r="78.0" fill="url(#glow)"/><circle cx="256" cy="256" r="30" fill="url(#pearl)" stroke="#ffedb5" stroke-width="2"/><circle cx="396" cy="256" r="55.64" fill="url(#glow)"/><circle cx="396" cy="256" r="21.4" fill="url(#pearl)" stroke="#ffedb5" stroke-width="2"/><circle cx="116" cy="396" r="58.760000000000005" fill="url(#glow)"/><circle cx="116" cy="396" r="22.6" fill="url(#pearl)" stroke="#ffedb5" stroke-width="2"/><circle cx="256" cy="396" r="36.92" fill="url(#glow)"/><circle cx="256" cy="396" r="14.2" fill="url(#pearl)" stroke="#ffedb5" stroke-width="2"/><circle cx="396" cy="396" r="52.52" fill="url(#glow)"/><circle cx="396" cy="396" r="20.2" fill="url(#pearl)" stroke="#ffedb5" stroke-width="2"/>
+<path d="M256 237L262 250L275 256L262 262L256 275L250 262L237 256L250 250Z" fill="#744421"/>
+</g></svg>

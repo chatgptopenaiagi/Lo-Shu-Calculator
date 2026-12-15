@@ -64,7 +64,7 @@
   },
   "strings": {
     "home": "Acasă",
-    "discover": "Descoperă numărul tău Nine Star Ki",
+    "discover": "Descoperă numărul tău Nine Star Ki",
     "lead": "Introdu o dată pentru a-i afla numărul anual, simbolul și locul în pătratul Lo Shu.",
     "birthDate": "Data nașterii",
     "name": "Nume (opțional)",
@@ -255,6 +255,22 @@
     "openSquare": "Deschide pătratul Lo Shu",
     "jump": "Mergi la an",
     "yearsUnit": "ani",
-    "calculated": "Rezultat"
+    "calculated": "Rezultat",
+    "shortened": "Valorile lungi sunt prescurtate aici. JSON și CSV păstrează toate cifrele.",
+    "viewResult": "Vezi rezultatul",
+    "groupSelect": "Alege două persoane pentru comparație. Pătratul și totalurile includ întregul grup.",
+    "compared": "Persoane în această poziție",
+    "choosePerson": "Alege o persoană",
+    "previous": "Anterior",
+    "moreNext": "Următor",
+    "pressNumber": "Alege orice număr pentru a-i citi portretul.",
+    "nextYear": "Anul următor",
+    "technical": "Numărul anual și calculul",
+    "printFailure": "Imprimanta nu este disponibilă. Încearcă altă imprimantă sau exportă fișierul PDF.",
+    "chapterTwo": "Interpretarea simbolului",
+    "chapterThree": "Reflecții pentru viața de zi cu zi",
+    "exportOffset": "Exportă ambii ani",
+    "zoomOut": "Micșorează",
+    "zoomIn": "Mărește"
   }
 }
