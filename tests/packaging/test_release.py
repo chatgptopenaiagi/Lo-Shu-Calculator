@@ -102,3 +102,26 @@ def test_download_names_unique():
     for name in r.NAMES:
         r.safe(name)
         assert release.download("v1.0.0", name).endswith("/v1.0.0/" + name)
+
+
+def test_offline_links_after_relocation():
+    docs = {
+        "README.md": b'<img src="screenshots/test.png">',
+        "docs/ro/USER-GUIDE.md": b"[Photo](../../screenshots/test.png)",
+        "THIRD_PARTY_NOTICES.md": b"[Terms](assets/licenses/Terms.txt) [Art](docs/ART.md)",
+        "docs/ART.md": b"[Root](../README.md) [External](https://example.org)",
+        "assets/licenses/Terms.txt": b"Terms",
+        "screenshots/test.png": b"",
+    }
+    release.check_links(docs)
+    relocated = release.bundled_directories(docs)
+    release.check_links(relocated)
+    del relocated["Screenshots/test.png"]
+    with pytest.raises(ValueError, match="Broken local link"):
+        release.check_links(relocated)
+
+
+@pytest.mark.parametrize("target", ["Missing.md", "../file", "other%20path", "/absolute"])
+def test_offline_links_require_case_sensitive_relative_targets(target):
+    with pytest.raises(ValueError, match="Broken local link"):
+        release.check_links({"index.md": f"[file]({target})".encode(), "missing.md": b""})

@@ -15,7 +15,7 @@ void main() {
   }
   if (calculateDigits(input) != 2) throw StateError('Digit method mismatch.');
   durations.sort();
-  print(
+  stdout.writeln(
     jsonEncode({
       'runtime': 'Dart VM ${Platform.version.split(' ').first} JIT',
       'median_microseconds': durations[3],

@@ -3,6 +3,10 @@
 set -euo pipefail
 out=$(cd "$1" && pwd)
 proof=${2:-}
+if [[ -n $proof ]]; then
+  mkdir -p "$proof"
+  proof=$(cd "$proof" && pwd)
+fi
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 cd "$work"
@@ -40,7 +44,6 @@ if [[ $arch == x86_64 ]]; then
   fi
 fi
 if [[ -n $proof ]]; then
-  mkdir -p "$proof"
   # A separate, ordinary startup in the private X server, without any customer data.
   export TARGET="$work/$pkg/AppRun" SCREEN="$proof/$arch.png"
   timeout 420s xvfb-run -a -s '-screen 0 1440x960x24' dbus-run-session -- bash -euc '

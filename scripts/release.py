@@ -5,12 +5,14 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import posixpath
 import re
 import shutil
 import subprocess
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -64,6 +66,24 @@ def manifest(z: zipfile.ZipFile, prefix: str, paths):
     return output
 
 
+def check_links(files: dict[str, bytes]):
+    """Resolve local Markdown links and HTML images as a case-sensitive reader would."""
+    for path, data in files.items():
+        if not path.endswith(".md"):
+            continue
+        markup = data.decode("utf-8")
+        for target in re.findall(r'(?:\]\(|(?:src|href)=")([^"\s)]+)', markup):
+            parts = urllib.parse.urlsplit(target)
+            if parts.scheme in ("https", "http", "mailto") or not parts.path:
+                continue
+            relative = urllib.parse.unquote(parts.path)
+            name = posixpath.normpath(posixpath.join(posixpath.dirname(path), relative))
+            require(
+                name in files or any(candidate.startswith(name + "/") for candidate in files),
+                f"Broken local link in {path}: {target}",
+            )
+
+
 def bundled_directories(docs):
     """Keep Markdown links working while exposing separate top-level folders."""
     result = {}
@@ -80,6 +100,9 @@ def bundled_directories(docs):
             value = text.encode("utf-8")
         result[dest] = value
         if name.startswith("assets/licenses/") or name in ("THIRD_PARTY_NOTICES.md", "LICENSE"):
+            if name == "THIRD_PARTY_NOTICES.md":
+                value = value.replace(b"](assets/licenses/", b"](")
+                value = value.replace(b"](docs/", b"](../Documentation/docs/")
             result["Licenses/" + name.split("/")[-1]] = value
         if name.startswith("reports/"):
             result["Verification/" + name.removeprefix("reports/")] = value
@@ -252,7 +275,10 @@ def verify(dist: Path, tag: str, commit=None):
             "Documentation differs from source",
         )
         docdata = manifest(z, prefix, [prefix + n for n in actual])
-    expected = {n: r.sha(value) for n, value in bundled_directories(docdata).items()}
+    bundled = bundled_directories(docdata)
+    check_links(docdata)
+    check_links(bundled)
+    expected = {n: r.sha(value) for n, value in bundled.items()}
     expected.update(
         {group + "/" + n: checks[n] for group, names in r.GROUPS.items() for n in names}
     )
